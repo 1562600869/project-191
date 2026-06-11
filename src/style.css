@@ -1,0 +1,186 @@
+/* ========================================
+   CSS Grid 三列布局文档样式
+   ======================================== */
+
+/* --- 基础重置 --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f5f5f5;
+  padding: 24px;
+}
+
+/* --- 文档容器 --- */
+.doc-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.doc-section {
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #4a90d9;
+  padding-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-top: 20px;
+  margin-bottom: 12px;
+  color: #4a90d9;
+}
+
+p, ul {
+  margin-bottom: 12px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+/* --- 代码块 --- */
+pre {
+  background: #2d2d2d;
+  color: #ccc;
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+code {
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 0.9rem;
+}
+
+/* --- 表格 --- */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.doc-table th {
+  background: #4a90d9;
+  color: #fff;
+}
+
+.doc-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* --- 比例图解 --- */
+.diagram {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 16px 0;
+}
+
+.diagram-col {
+  padding: 12px 8px;
+  text-align: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.diagram-col.col-1fr {
+  flex: 1;
+  background: #4a90d9;
+}
+
+.diagram-col.col-2fr {
+  flex: 2;
+  background: #357abd;
+}
+
+.diagram-gap {
+  padding: 4px 6px;
+  font-size: 0.75rem;
+  color: #999;
+  white-space: nowrap;
+  background: #f5f5f5;
+}
+
+/* ========================================
+   核心：CSS Grid 三列布局
+   ======================================== */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+}
+
+/* --- 子元素样式（仅用于演示） --- */
+.sidebar-left,
+.sidebar-right {
+  background: #e8f0fe;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+.content {
+  background: #f0f7ee;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+.sidebar-left h3,
+.sidebar-right h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #4a90d9;
+}
+
+.content h2 {
+  margin-top: 0;
+  color: #2e7d32;
+}
+
+.sidebar-left ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sidebar-left a {
+  color: #4a90d9;
+  text-decoration: none;
+  display: block;
+  padding: 4px 0;
+}
+
+.sidebar-left a:hover {
+  text-decoration: underline;
+}
+
+/* --- 页脚 --- */
+.doc-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+  color: #999;
+  font-size: 0.85rem;
+}

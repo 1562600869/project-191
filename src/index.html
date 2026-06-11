@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 三列布局使用说明</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="doc-container">
+    <h1>CSS Grid 三列布局使用说明</h1>
+
+    <section class="doc-section">
+      <h2>核心代码</h2>
+      <pre><code>.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+}</code></pre>
+    </section>
+
+    <section class="doc-section">
+      <h2>属性说明</h2>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>属性</th>
+            <th>值</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>display</code></td>
+            <td><code>grid</code></td>
+            <td>将容器设为 Grid 网格布局</td>
+          </tr>
+          <tr>
+            <td><code>grid-template-columns</code></td>
+            <td><code>1fr 2fr 1fr</code></td>
+            <td>定义三列，宽度比例为 1:2:1</td>
+          </tr>
+          <tr>
+            <td><code>gap</code></td>
+            <td><code>16px</code></td>
+            <td>列与列之间的间距为 16px</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section">
+      <h2>三列比例图解</h2>
+      <p>容器宽度被分为 <strong>4 份</strong>（1 + 2 + 1 = 4），各列占比如下：</p>
+      <ul>
+        <li><strong>第 1 列</strong>：<code>1fr</code> — 占 1/4（25%）</li>
+        <li><strong>第 2 列</strong>：<code>2fr</code> — 占 2/4（50%）</li>
+        <li><strong>第 3 列</strong>：<code>1fr</code> — 占 1/4（25%）</li>
+      </ul>
+      <p>列之间留有 <strong>16px</strong> 的间距（gap），实际可用宽度会先扣除间距，再按比例分配。</p>
+      <div class="diagram">
+        <div class="diagram-col col-1fr">1fr (25%)</div>
+        <div class="diagram-gap">16px</div>
+        <div class="diagram-col col-2fr">2fr (50%)</div>
+        <div class="diagram-gap">16px</div>
+        <div class="diagram-col col-1fr">1fr (25%)</div>
+      </div>
+    </section>
+
+    <section class="doc-section">
+      <h2>HTML 结构示例</h2>
+      <p>以下是一个典型的三栏页面布局：左侧导航、中间主内容、右侧辅助信息。</p>
+      <pre><code>&lt;div class="grid-container"&gt;
+  &lt;aside class="sidebar-left"&gt;
+    &lt;h3&gt;导航&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;首页&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;产品&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;关于&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+
+  &lt;main class="content"&gt;
+    &lt;h2&gt;主要内容&lt;/h2&gt;
+    &lt;p&gt;这里是页面的核心内容区域，占据最宽的 2fr 宽度。&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;aside class="sidebar-right"&gt;
+    &lt;h3&gt;推荐&lt;/h3&gt;
+    &lt;p&gt;广告、推荐或辅助信息。&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="doc-section">
+      <h2>实际效果演示</h2>
+      <div class="grid-container">
+        <aside class="sidebar-left">
+          <h3>导航</h3>
+          <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">产品</a></li>
+            <li><a href="#">关于</a></li>
+          </ul>
+        </aside>
+
+        <main class="content">
+          <h2>主要内容</h2>
+          <p>这里是页面的核心内容区域，占据最宽的 2fr 宽度。适合放置文章正文、产品列表等主要信息。</p>
+          <p>Grid 布局会自动将三列的高度对齐到同一行中最高的那一列，无需额外的等高手法。</p>
+        </main>
+
+        <aside class="sidebar-right">
+          <h3>推荐</h3>
+          <p>热门文章推荐</p>
+          <p>最新动态</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <p>CSS Grid 布局兼容性好，现代浏览器均已支持。</p>
+    </footer>
+  </div>
+</body>
+</html>
