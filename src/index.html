@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid 三列布局使用文档</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== 文档部分 ========== -->
+  <section class="doc-section">
+    <h1>CSS Grid 三列布局 — 使用文档</h1>
+
+    <h2>代码说明</h2>
+    <pre><code>.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+}</code></pre>
+
+    <table>
+      <thead>
+        <tr>
+          <th>属性</th>
+          <th>值</th>
+          <th>含义</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>display</code></td>
+          <td><code>grid</code></td>
+          <td>将容器设为 Grid 布局</td>
+        </tr>
+        <tr>
+          <td><code>grid-template-columns</code></td>
+          <td><code>1fr 2fr 1fr</code></td>
+          <td>定义三列，比例为 <strong>1 : 2 : 1</strong>（中间列宽度是两侧的 2 倍）</td>
+        </tr>
+        <tr>
+          <td><code>gap</code></td>
+          <td><code>16px</code></td>
+          <td>行与列之间的间距均为 16px</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>列宽计算示例</h2>
+    <p>假设容器可用宽度为 <strong>800px</strong>（已减去间距 16px × 2 = 32px，剩余 768px）：</p>
+    <ul>
+      <li>第 1 列：768 ÷ 4 × 1 = <strong>192px</strong>（25%）</li>
+      <li>第 2 列：768 ÷ 4 × 2 = <strong>384px</strong>（50%）</li>
+      <li>第 3 列：768 ÷ 4 × 1 = <strong>192px</strong>（25%）</li>
+    </ul>
+
+    <h2>HTML 结构示例</h2>
+    <pre><code>&lt;div class="grid-container"&gt;
+  &lt;aside&gt;左侧栏&lt;/aside&gt;
+  &lt;main&gt;主内容区&lt;/main&gt;
+  &lt;aside&gt;右侧栏&lt;/aside&gt;
+&lt;/div&gt;</code></pre>
+  </section>
+
+  <!-- ========== 实际演示 ========== -->
+  <section class="demo-section">
+    <h2>实际效果演示</h2>
+    <div class="grid-container">
+      <aside class="col col-left">
+        <h3>左侧栏 (1fr)</h3>
+        <p>导航菜单、分类列表等辅助内容。</p>
+      </aside>
+      <main class="col col-center">
+        <h3>主内容区 (2fr)</h3>
+        <p>这是页面的核心区域，宽度是两侧栏的 2 倍。适合放置文章正文、商品详情等主要信息。</p>
+      </main>
+      <aside class="col col-right">
+        <h3>右侧栏 (1fr)</h3>
+        <p>广告位、推荐链接等附加内容。</p>
+      </aside>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* ========== 文档样式 ========== */
+body {
+  margin: 0;
+  padding: 20px 40px;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #333;
+  background: #f9f9f9;
+  line-height: 1.6;
+}
+
+h1 {
+  border-bottom: 2px solid #4a90d9;
+  padding-bottom: 8px;
+}
+
+pre {
+  background: #282c34;
+  color: #abb2bf;
+  padding: 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+th {
+  background: #4a90d9;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+code {
+  background: #eef;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 0.95em;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+.doc-section, .demo-section {
+  max-width: 900px;
+  margin: 0 auto 40px;
+}
+
+/* ========== Grid 核心样式（文档主题） ========== */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+}
+
+/* ========== 演示美化 ========== */
+.demo-section h2 {
+  margin-bottom: 12px;
+}
+
+.col {
+  padding: 20px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.col h3 {
+  margin-top: 0;
+}
+
+.col-left {
+  background: #6c8ebf;
+}
+
+.col-center {
+  background: #4a90d9;
+}
+
+.col-right {
+  background: #6c8ebf;
+}
